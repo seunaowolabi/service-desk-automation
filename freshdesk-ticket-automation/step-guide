@@ -1,0 +1,87 @@
+Service Desk Workflow Automation & Metrics Step- Guide
+
+## STEP 1 : Sign Up for a Free Freshdesk Account  ##
+Go to https://freshdesk.com/signup
+
+Enter:
+
+Business Name: Ayotech IT Support
+
+Work Email: (use any valid address)
+
+Country: Nigeria
+
+Click Get Started
+
+
+Verify your email and log into your Freshdesk Dashboard
+## STEP 2 : Define Ticket Categories & SLAs  ##
+
+Go to: Admin → Ticket Fields → Add New Field
+ Create the following Categories:
+Category         Description
+Network          Connectivity, VPN, or DNS issues
+Hardware         Laptop, printer, or accessories
+Software         App crashes or missing licenses
+Account Access   Login or password reset issues
+
+
+
+Next we go to Admin → SLA Policies, and create:
+Priority Response Time  Resolution Time
+Urgent     15 min       2 hrs
+High       30 min       4 hrs
+Medium     1 hr         8 hrs
+Low        2 hrs       24 hrs
+
+
+## STEP 3 — Configure Automation Rules ##
+
+Go to Admin → Automations → Ticket Creation Rules
+Add these examples:
+Rule Name                             Condition                                                    Action
+Route Network Tickets   Subject contains “VPN” or “Network”                         Assign to Network Support Group
+Route Hardware Issues   Subject contains “laptop”, “keyboard”, “printer”            Assign to Hardware Support Group
+Route Software Issues   Subject contains “error”, “install”, “license”              Assign to Software Support Group
+
+Also create Auto-Response rule:
+When ticket is created → send acknowledgment email:
+ “Hello {{ticket.requester.name}}, your request ({{ticket.id}}) has been received and assigned to {{ticket.group.name}}. – Ayotech IT Support”
+Take screenshots of your automation rules (these go in your GitHub repo or report).
+
+## STEP 4 — Simulate 20 Tickets  ##
+
+Use the “New Ticket” button and create 20 simulated tickets like:
+#    Subject                           Category            Priority
+1   VPN disconnects every 2 mins       Network             High
+2   Laptop won’t power on              Hardware            Urgent
+3   Outlook password reset             Account Access      Medium
+4   MS Teams app not loading           Software            Medium
+5   Request for HDMI cable             General             Low
+
+Allow automation to assign each to its correct Group and Agent automatically.
+
+## STEP 5 — Track SLA Metrics  ##
+In Freshdesk → Reports → SLA Performance / Ticket Metrics
+Export your results to Google Sheets or Excel:
+Avg. Resolution Time      % Tickets Auto-Routed    SLA Breach Count
+
+
+Example simulated data:
+Metric                   Before Automation         After Automation
+Avg. Time to Assign      15 mins                   2 mins
+SLA Breach %             22%                       5%
+Tickets Auto-Routed      0%                        90%
+Avg. Resolution Time     8 hrs                     3 hrs
+
+## STEP 6 — Write Improvement Plan  ##
+Create a short section in your report:
+Improvement Plan:
+
+Introduce a keyword-based routing rule for all categories.
+Implement SLA reminders for aging tickets.
+Train agents to tag tickets properly.
+Review automation accuracy weekly.
+
+
+
